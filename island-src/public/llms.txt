@@ -1,0 +1,10 @@
+# 刀刀的小岛 · 日本战国版霸王的大陆
+
+> 业余时间做的《霸王的大陆》日本战国改版，免费发布的爱好者作品。自制 1560 年桶狭间起的两百多位战国人物、日本地图与三十座城市，新增铁炮兵与十多位武将的专属战法。
+
+- [首页](https://a0d52e0a7f2c9ed42.app.workbuddy.host/)
+- [开发日志](https://a0d52e0a7f2c9ed42.app.workbuddy.host/archive/)
+- [上手指南](https://a0d52e0a7f2c9ed42.app.workbuddy.host/handbook/)
+- [关于作者](https://a0d52e0a7f2c9ed42.app.workbuddy.host/about/)
+
+本站含一座可逛的 3D 小岛和几个小游戏，玩法以原版为基准，持续优化测试中。本作为爱好者非商业二创，与原作及其版权方无关；立绘由 AI 生成。

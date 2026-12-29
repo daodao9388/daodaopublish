@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理后台 · 日本战国版霸王的大陆</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="admin-body">
+
+  <div id="loginView" class="card login-card">
+    <div class="brand-mark">戦</div>
+    <h1>管理后台</h1>
+    <p>输入管理员密码进入</p>
+    <div class="field" style="text-align:left;">
+      <label for="loginPassword">管理员密码</label>
+      <input id="loginPassword" type="password" placeholder="请输入密码" autocomplete="current-password">
+    </div>
+    <button class="submit-btn" id="loginBtn" style="margin-top:8px;">进入后台</button>
+    <p class="form-hint" id="loginStatus" style="margin-top:16px;"></p>
+    <p style="margin-top:24px;"><a href="/" style="color:var(--muted);font-size:13px;text-decoration:none;">← 返回首页</a></p>
+  </div>
+
+  <div id="adminView" style="display:none;">
+    <header class="admin-header">
+      <div class="admin-header-inner">
+        <div style="display:flex;align-items:center;gap:10px;font-weight:700;">
+          <span class="brand-mark" style="width:26px;height:26px;font-size:13px;">戦</span>
+          <span>站点管理</span>
+        </div>
+        <div style="display:flex;gap:14px;align-items:center;">
+          <a href="/" target="_blank" style="font-size:13px;color:var(--muted);text-decoration:none;">查看网站 ↗</a>
+          <button class="btn-sm" id="logoutBtn">退出登录</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-wrap">
+      <div class="admin-tabs">
+        <button class="tab active" data-tab="home">首页设置</button>
+        <button class="tab" data-tab="entries">游戏与工具</button>
+        <button class="tab" data-tab="logs">更新日志</button>
+        <button class="tab" data-tab="island">小岛内容</button>
+        <button class="tab" data-tab="messages">留言管理 <span class="badge" id="msgCount">0</span></button>
+        <button class="tab" data-tab="stats">访问统计</button>
+        <button class="tab" data-tab="settings">修改密码</button>
+      </div>
+
+      <!-- 首页设置 -->
+      <section class="panel active" id="panel-home">
+        <div class="card">
+          <h3>首页文字</h3>
+          <div class="grid-2">
+            <div class="field"><label>站点标题</label><input id="f_siteTitle"></div>
+            <div class="field"><label>顶部小标题</label><input id="f_heroEyebrow"></div>
+          </div>
+          <div class="field"><label>首页大标题</label><input id="f_heroTitle"></div>
+          <div class="field"><label>首页大标题字号（px，留空用默认）</label><input id="f_heroTitleSize" type="number" min="28" max="120" placeholder="默认 76"></div>
+          <div class="field"><label>首页副标题</label><textarea id="f_heroSubtitle" style="min-height:80px;"></textarea></div>
+          <div class="field"><label>页脚文字</label><input id="f_footerText"></div>
+        </div>
+        <div class="card">
+          <h3>全局打赏设置</h3>
+          <p class="form-hint" style="margin:-8px 0 16px;">各游戏 / 工具日志页未单独填写打赏文案或收款码时，使用这里的默认配置。</p>
+          <div class="field"><label>打赏配文</label><textarea id="f_supportCoffee" style="min-height:80px;"></textarea></div>
+          <div class="field"><label>收款码图片路径</label><input id="f_supportQr" placeholder="/assets/qrcode.jpg"></div>
+        </div>
+        <button class="btn-sm primary" id="saveHomeBtn" style="width:100%;padding:12px;">保存首页设置</button>
+      </section>
+
+      <!-- 游戏与工具 -->
+      <section class="panel" id="panel-entries">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <h3 style="margin:0;">游戏开发与工具开发</h3>
+            <span class="form-hint" style="margin:0;">点击条目编辑对应日志页</span>
+          </div>
+          <p class="form-hint" style="margin:14px 0 0;">每个条目显示在首页下拉菜单中，点击后进入独立日志页；可分别设置图片或视频、正文、打赏与网盘下载。NBA历史数据库上传网盘后，在这里填入下载链接与介绍即可发布。</p>
+        </div>
+        <div id="entryAdminList"></div>
+      </section>
+
+      <!-- 更新日志 -->
+      <section class="panel" id="panel-logs">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <h3 style="margin:0;">已发布的日志</h3>
+            <button class="btn-sm primary" id="newLogBtn">+ 发布新日志</button>
+          </div>
+        </div>
+        <div id="logAdminList"></div>
+      </section>
+
+      <!-- 小岛内容 -->
+      <section class="panel" id="panel-island">
+        <div class="card">
+          <h3>小岛基础信息</h3>
+          <div class="grid-2">
+            <div class="field"><label>小岛名称</label><input id="f_islandName" placeholder="刀刀的小岛"></div>
+            <div class="field"><label>导航副标题</label><input id="f_islandTagline" placeholder="日本战国版霸王的大陆"></div>
+          </div>
+          <p class="form-hint">名称会同步替换小岛全站（导航、页面标题、页脚、3D 场景招牌等），保存后立即生效。</p>
+        </div>
+        <div class="card">
+          <h3>关于页文案</h3>
+          <div class="field"><label>正文（空行分段）</label><textarea id="f_islandAbout" style="min-height:220px;"></textarea></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <h3 style="margin:0;">上手指南章节</h3>
+            <button class="btn-sm primary" id="newChapterBtn">+ 新增章节</button>
+          </div>
+          <p class="form-hint" style="margin:12px 0 0;">这里的内容会显示在小岛的「上手指南」页面，全部清空后该页面显示「暂无内容」。</p>
+          <div id="chapterList" style="margin-top:14px;"></div>
+        </div>
+        <button class="btn-sm primary" id="saveIslandBtn">保存小岛内容</button>
+      </section>
+
+      <!-- 留言管理 -->
+      <section class="panel" id="panel-messages">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <h3 style="margin:0;">全部留言</h3>
+            <div class="admin-tabs" style="margin:0;">
+              <button class="tab active" data-filter="all">全部</button>
+              <button class="tab" data-filter="private">未公开</button>
+              <button class="tab" data-filter="public">已公开</button>
+            </div>
+          </div>
+          <p class="form-hint" style="margin:14px 0 0;">所有留言默认只有你能看到。回复并选择「公开」后，才会显示到官网留言板。</p>
+        </div>
+        <div id="messageAdminList"></div>
+      </section>
+
+      <!-- 访问统计 -->
+      <section class="panel" id="panel-stats">
+        <div class="card">
+          <div class="stat-cards">
+            <div class="stat-card">
+              <div class="stat-label">今日访问量</div>
+              <div class="stat-num" id="statToday">0</div>
+              <div class="stat-sub" id="statTodayDate">—</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">累计访问量</div>
+              <div class="stat-num" id="statTotal">0</div>
+              <div class="stat-sub">自启用统计起</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>最近 30 天</h3>
+          <div id="statChart"></div>
+          <div id="statOlderWrap" style="display:none;margin-top:16px;">
+            <button class="btn-sm" id="statOlderToggle" type="button">查看更早的访问详情 ▾</button>
+            <div id="statOlderChart" style="display:none;margin-top:14px;"></div>
+          </div>
+          <p class="form-hint" style="margin:16px 0 0;">统计口径：真实浏览器打开首页的次数（按中国时区自然日计数，已排除平台探针与重复请求）。30 天前的数据默认收起，点击上方按钮展开查看。<br>注：12-17 至 12-23 的历史数据曾受平台健康检查探针影响而偏高，仅供参考；此后为修正后的口径。</p>
+        </div>
+        <div class="card">
+          <h3>最近访问记录</h3>
+          <p class="form-hint" style="margin:-8px 0 16px;">仅管理员可见：最近 10 次访问首页的 IP、归属地与时间。IP 取代理链最左侧的公网客户端地址；若站点经由多层代理且平台未透传真实 IP，可能显示为网关出口 IP。访客前端不会显示任何访问信息。</p>
+          <div id="visitList" class="visit-list"><p class="form-hint">加载中…</p></div>
+        </div>
+      </section>
+
+      <!-- 修改密码 -->
+      <section class="panel" id="panel-settings">
+        <div class="card" style="max-width:520px;">
+          <h3>修改管理员密码</h3>
+          <div class="field"><label>新密码（至少 4 位）</label><input id="newPassword" type="password" placeholder="请输入新密码"></div>
+          <div class="field"><label>再次输入</label><input id="confirmPassword" type="password" placeholder="确认新密码"></div>
+          <button class="btn-sm primary" id="savePasswordBtn">保存新密码</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="modal-mask" id="modalMask">
+    <div class="modal" id="modalBox"></div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

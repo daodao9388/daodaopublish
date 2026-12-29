@@ -1,0 +1,5 @@
+{"date":"2026-11-23","items":[
+ {"title":"日本地图与三十座城市","url":"/archive/","source":"开发记录","category":"产品","note":"把地图从中国大陆改到日本，重画地形，新增三十座日本城市。","at":"2026-11-23T01:00:00Z","verdict":"candidate"},
+ {"title":"开局可选势力扩到 16 家","url":"/archive/","source":"开发记录","category":"产品","note":"从尾张的织田、甲斐的武田，到越后的上杉、相模的北条，16 家势力可选。","at":"2026-11-23T02:00:00Z","verdict":"candidate"},
+ {"title":"两百多位战国人物入表","url":"/archive/","source":"开发记录","category":"产品","note":"1560 年桶狭间起，知名武将配手绘头像，其余沿用信长之野望 9 的头像。","at":"2026-11-23T03:00:00Z","verdict":"written"}
+]}

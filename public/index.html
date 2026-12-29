@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>刀刀发布站 · 免费发布</title>
+  <meta name="description" content="刀刀发布站 · 业余开发，自娱自乐。游戏开发与工具开发免费发布。">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- 顶栏 -->
+  <nav class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="topbar-brand" href="#/">
+        <span class="brand-mark">刀</span>
+        <span id="navTitle">刀刀发布站</span>
+      </a>
+      <a class="topbar-admin" href="/admin.html">管理</a>
+    </div>
+  </nav>
+
+  <!-- 首页视图 -->
+  <main id="homeView" class="view">
+    <header class="hero" id="top">
+      <div class="hero-ambient" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="hero-eyebrow" id="heroEyebrow">刀刀 · 免费发布</p>
+        <h1 class="hero-title" id="heroTitle">刀刀发布站·免费发布</h1>
+        <p class="hero-subtitle" id="heroSubtitle">业余开发，自娱自乐。</p>
+        <div class="hero-scroll" aria-hidden="true"><span></span></div>
+      </div>
+    </header>
+
+    <!-- 功能入口：游戏开发 / 工具开发 / 打赏 / 留言 / 日志 / 小岛 -->
+    <section class="portal-section" id="portal">
+      <div class="container">
+        <div class="portal-grid" id="portalGrid">
+          <div class="portal-cell has-menu" data-menu="games">
+            <button class="portal-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+              <span class="portal-icon" aria-hidden="true">▦</span>
+              <span class="portal-label">游戏开发</span>
+              <span class="portal-arrow" aria-hidden="true">⌄</span>
+            </button>
+            <div class="portal-dropdown" id="menuGames"><div class="dropdown-inner"></div></div>
+          </div>
+
+          <div class="portal-cell has-menu" data-menu="tools">
+            <button class="portal-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+              <span class="portal-icon" aria-hidden="true">◈</span>
+              <span class="portal-label">工具开发</span>
+              <span class="portal-arrow" aria-hidden="true">⌄</span>
+            </button>
+            <div class="portal-dropdown" id="menuTools"><div class="dropdown-inner"></div></div>
+          </div>
+
+          <a class="portal-cell portal-link" href="#support">
+            <span class="portal-icon" aria-hidden="true">♡</span>
+            <span class="portal-label">打赏！</span>
+          </a>
+          <a class="portal-cell portal-link" href="#messages">
+            <span class="portal-icon" aria-hidden="true">✦</span>
+            <span class="portal-label">留言交流</span>
+          </a>
+          <a class="portal-cell portal-link" href="#logs">
+            <span class="portal-icon" aria-hidden="true">≡</span>
+            <span class="portal-label">更新日志</span>
+          </a>
+          <a class="portal-cell portal-link portal-island" href="/island/">
+            <span class="portal-icon" aria-hidden="true">❖</span>
+            <span class="portal-label">登上小岛</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 打赏 -->
+    <section class="section section-light" id="support">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">SUPPORT · 支持</p>
+          <h2 class="section-title">打赏一下</h2>
+          <p class="section-meta" id="supportIntro">业余开发，免费发布。如果这些作品让你找回当年的快乐，欢迎请我喝杯咖啡。</p>
+        </div>
+        <div class="support-card reveal">
+          <div class="support-copy" id="coffeeText"></div>
+          <div class="support-qr">
+            <img class="qr-img" id="qrImage" src="/assets/qrcode.jpg" alt="收款码">
+            <span>扫码打赏 · 感谢支持</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 更新日志 -->
+    <section class="section section-dark" id="logs">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">DEV LOG · 开发日志</p>
+          <h2 class="section-title">更新日志</h2>
+          <p class="section-meta">制作进度、版本更新与一些碎碎念。</p>
+        </div>
+        <div class="timeline" id="logList"></div>
+      </div>
+    </section>
+
+    <!-- 留言交流 -->
+    <section class="section section-light" id="messages">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">COMMUNITY · 交流</p>
+          <h2 class="section-title">留言交流</h2>
+          <p class="section-meta">Bug 反馈、玩法建议，或者只是打个招呼。只有站长筛选公开的留言会显示在这里。</p>
+        </div>
+        <div class="message-layout">
+          <div class="message-list" id="messageList"></div>
+          <form class="form-card reveal" id="messageForm">
+            <h3>写下你的留言</h3>
+            <p class="form-desc">无需注册，用一个临时名字就能发言。</p>
+            <div class="field">
+              <label for="username">你的称呼</label>
+              <input id="username" type="text" maxlength="40" placeholder="例如：信长爱好者" autocomplete="off" required>
+            </div>
+            <div class="field">
+              <label for="content">留言内容</label>
+              <textarea id="content" maxlength="3000" placeholder="说说你的想法…" required></textarea>
+            </div>
+            <p class="form-hint">留言默认仅站长可见，站长回复并选择公开后才会展示在页面上。</p>
+            <button class="submit-btn" type="submit" id="submitBtn">发送留言</button>
+            <p class="form-hint" id="formStatus" style="margin:12px 0 0;text-align:center;"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 条目日志页（点击游戏 / 工具后进入） -->
+  <main id="entryView" class="view" style="display:none;">
+    <div class="entry-hero">
+      <div class="container">
+        <button class="entry-back" id="backHomeBtn" type="button">← 返回刀刀发布站</button>
+        <div class="entry-kicker" id="entryKicker"></div>
+        <h1 class="entry-title" id="entryTitle"></h1>
+        <p class="entry-date" id="entryDate"></p>
+      </div>
+    </div>
+    <div class="entry-main">
+      <div class="container">
+        <div class="entry-media reveal" id="entryMedia"></div>
+        <div class="entry-article reveal" id="entryArticle"></div>
+        <div class="entry-actions reveal" id="entryActions"></div>
+        <div class="entry-switch" id="entrySwitch"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p id="footerText">业余爱好作品 · 免费发布 · 非商业二创</p>
+    <p>本作为爱好者非商业二创，与原作及其版权方无关；立绘由 AI 生成；如有侵权请联系删除。</p>
+  </footer>
+
+  <!-- 游戏3全屏游玩层 -->
+  <div class="game-fullscreen" id="gameFullscreen" aria-hidden="true">
+    <div class="game-fs-bar">
+      <span class="game-fs-title" id="gameFsTitle">日本战国梭哈</span>
+      <button class="game-fs-close" id="gameFsClose" type="button" aria-label="退出全屏">✕ 退出全屏</button>
+    </div>
+    <iframe id="gameFsFrame" src="" title="日本战国梭哈 游戏" allow="autoplay; fullscreen" allowfullscreen></iframe>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

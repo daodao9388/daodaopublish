@@ -1,0 +1,24 @@
+---
+/** 视频页：上面是固定的推荐下载，下面是 B 站视频。 */
+import Base from '@/layouts/Base.astro';
+import FeaturedCourses from '@/components/FeaturedCourses.astro';
+import PageHero from '@/components/PageHero.astro';
+import VideoGrid from '@/components/VideoGrid.astro';
+import { BILIBILI_SPACE, RECENT_VIDEOS } from '@/island/videos';
+---
+
+<Base title="游戏视频 · 刀刀的小岛" description="刀刀的小岛 的游戏演示与制作记录。">
+  <PageHero place="放映台 · CINEMA" title="游戏视频" desc="游戏演示与制作记录，先看推荐下载，再看 B 站视频。">
+    <div class="chips"><a href={BILIBILI_SPACE} target="_blank" rel="noopener noreferrer">B 站主页 ↗</a><span>最近 {RECENT_VIDEOS.length} 个作品</span></div>
+  </PageHero>
+
+  <section class="block">
+    <div class="block-head"><h2>推荐下载</h2><span class="en">COURSES</span></div>
+    <FeaturedCourses />
+  </section>
+
+  <section class="block">
+    <div class="block-head"><h2>B 站视频</h2><span class="en">LATEST</span><a class="more" href={BILIBILI_SPACE} target="_blank" rel="noopener noreferrer">全部作品 ↗</a></div>
+    <VideoGrid />
+  </section>
+</Base>

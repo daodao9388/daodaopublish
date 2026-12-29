@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>战国梭哈 · 酒场</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+
+    <!-- ============ 人物选择 / 麾下武将 ============ -->
+    <section id="screen-roster" class="screen hidden">
+      <div class="roster-bg"></div>
+      <div class="roster-wrap">
+        <aside class="roster-left">
+          <div class="seal">战国</div>
+          <h1 class="game-title"><span>战</span><span>国</span><span>梭</span><span>哈</span></h1>
+          <div class="game-sub">日本战国 · 五张牌梭哈</div>
+          <p class="game-desc">乱世酒场，以牌会友。<br>赢尽武将囊中军资，待其落魄，<br>邀入麾下，共图天下。</p>
+          <div class="roster-info">
+            <div class="ri-row"><span>麾下武将</span><b id="rosterOwned">1 / 16</b></div>
+            <div class="ri-row"><span>现有军资</span><b id="rosterMoney">10000 贯</b></div>
+          </div>
+          <button id="btnResume" class="btn-gold big hidden">进入酒馆</button>
+          <button id="btnRosterBack" class="btn-ghost hidden">返回酒馆</button>
+          <p class="roster-tip" id="rosterTip">点选麾下武将，以其身份进入酒馆</p>
+        </aside>
+        <div class="roster-right">
+          <div class="roster-head">
+            <h2 id="rosterHeading">择将入席</h2>
+            <span class="roster-legend"><i class="dot owned"></i>已招揽<i class="dot locked"></i>未招揽</span>
+          </div>
+          <div id="rosterGrid" class="roster-grid"></div>
+          <div id="rosterDetail" class="roster-detail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 酒馆 ============ -->
+    <section id="screen-tavern" class="screen hidden">
+      <!-- 背景美术 -->
+      <svg class="scene-svg" viewBox="0 0 1280 760" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <!-- 深暖木墙 -->
+          <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#190d07"/><stop offset=".48" stop-color="#2d190e"/><stop offset="1" stop-color="#120905"/>
+          </linearGradient>
+          <linearGradient id="beamG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3d2314"/><stop offset=".55" stop-color="#24130b"/><stop offset="1" stop-color="#0e0704"/>
+          </linearGradient>
+          <!-- 吧台面：温润深木高光 -->
+          <linearGradient id="counterTopG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#d59a55"/><stop offset=".26" stop-color="#b57335"/><stop offset=".68" stop-color="#7d451d"/><stop offset="1" stop-color="#4a2710"/>
+          </linearGradient>
+          <linearGradient id="counterFrontG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4a2916"/><stop offset="1" stop-color="#1b0e07"/>
+          </linearGradient>
+          <!-- 格栅后透出的昏黄光 -->
+          <linearGradient id="shojiG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#9a632e"/><stop offset=".55" stop-color="#6d421d"/><stop offset="1" stop-color="#36200f"/>
+          </linearGradient>
+          <!-- 做旧靛褐暖帘 -->
+          <linearGradient id="norenG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2f2a33"/><stop offset="1" stop-color="#17141b"/>
+          </linearGradient>
+          <!-- 夜景（暖暗） -->
+          <linearGradient id="nightG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#120c0a"/><stop offset=".55" stop-color="#241712"/><stop offset="1" stop-color="#0b0807"/>
+          </linearGradient>
+          <linearGradient id="groundG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#362218"/><stop offset="1" stop-color="#140c08"/>
+          </linearGradient>
+          <!-- 灯笼暖光 -->
+          <radialGradient id="warmGlow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ffd17a" stop-opacity=".52"/><stop offset=".45" stop-color="#ff9e3d" stop-opacity=".18"/><stop offset="1" stop-color="#ff8c2e" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="lanternGlow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ffe3a0" stop-opacity=".8"/><stop offset=".5" stop-color="#ffaf47" stop-opacity=".26"/><stop offset="1" stop-color="#ff9c38" stop-opacity="0"/>
+          </radialGradient>
+          <!-- 暗角 -->
+          <radialGradient id="vignette" cx=".5" cy=".44" r=".74">
+            <stop offset=".34" stop-color="#000" stop-opacity="0"/><stop offset=".76" stop-color="#0a0503" stop-opacity=".4"/><stop offset="1" stop-color="#060302" stop-opacity=".82"/>
+          </radialGradient>
+          <!-- 陶酒坛 -->
+          <linearGradient id="jarG" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#543c28"/><stop offset=".35" stop-color="#ab8c64"/><stop offset=".8" stop-color="#7a5a3a"/><stop offset="1" stop-color="#382617"/>
+          </linearGradient>
+          <!-- 竖木板 -->
+          <pattern id="planks" width="52" height="760" patternUnits="userSpaceOnUse">
+            <rect width="52" height="760" fill="none"/>
+            <rect x="50" width="2" height="760" fill="#0a0503" opacity=".65"/>
+            <rect x="0" width="1" height="760" fill="#7a4a24" opacity=".14"/>
+          </pattern>
+          <!-- 深色木格栅 -->
+          <pattern id="lattice" width="32" height="32" patternUnits="userSpaceOnUse">
+            <rect width="32" height="32" fill="#24140b" opacity=".5"/>
+            <path d="M0 0H32M0 0V32" stroke="#0b0604" stroke-width="3" opacity=".82"/>
+            <path d="M2 2H30M2 2V30" stroke="#5c381d" stroke-width="1" opacity=".32"/>
+          </pattern>
+        </defs>
+
+        <!-- 照片质感酒馆室内背景（以酒保为中心的正面视角） -->
+        <image href="assets/tavern_bg.jpg" x="0" y="0" width="1280" height="578" preserveAspectRatio="xMidYMid slice"/>
+        <!-- 室内暖光叠加，使木牌与背景光影融合 -->
+        <ellipse cx="640" cy="250" rx="470" ry="230" fill="url(#warmGlow)" opacity=".16"/>
+        <!-- ===== 酒馆外 ===== -->
+        <rect x="0" y="576" width="1280" height="184" fill="url(#nightG)"/>
+        <!-- 远景屋顶剪影 -->
+        <path d="M0 640 L70 604 L150 640 L170 632 L240 664 L300 640 L420 640 L470 610 L530 640 L720 640 L760 612 L820 640 L940 640 L1000 606 L1070 640 L1140 620 L1200 648 L1280 628 L1280 700 L0 700 Z" fill="#0a0706" opacity=".92"/>
+        <!-- 月 -->
+        <circle cx="640" cy="614" r="19" fill="#e9c98a" opacity=".16"/>
+        <!-- 地面 -->
+        <rect x="0" y="690" width="1280" height="70" fill="url(#groundG)"/>
+        <g stroke="#5a3c28" stroke-width="2" opacity=".45">
+          <path d="M0 712H1280"/><path d="M0 738H1280"/>
+          <path d="M160 690L110 760M420 690L450 760M760 690L730 760M1000 690L1060 760M1240 690L1210 760"/>
+        </g>
+        <!-- 檐下分隔木梁 -->
+        <rect x="0" y="570" width="1280" height="8" fill="#0a0604"/>
+        <rect x="0" y="576" width="1280" height="3" fill="#8a552c" opacity=".65"/>
+
+        <!-- 酒馆外木牌 -->
+        <g transform="translate(26 598)">
+          <rect x="0" y="0" width="46" height="128" rx="6" fill="#3a2414" stroke="#8a5a2c" stroke-width="2"/>
+          <text x="23" y="34" font-size="26" text-anchor="middle" fill="#e8d5ad" font-family="'Noto Serif SC','Songti SC',serif">酒</text>
+          <text x="23" y="68" font-size="26" text-anchor="middle" fill="#e8d5ad" font-family="'Noto Serif SC','Songti SC',serif">馆</text>
+          <text x="23" y="102" font-size="26" text-anchor="middle" fill="#e8d5ad" font-family="'Noto Serif SC','Songti SC',serif">外</text>
+        </g>
+
+        <!-- 两侧地面暖光 -->
+        <ellipse cx="310" cy="690" rx="180" ry="54" fill="url(#warmGlow)" opacity=".35"/>
+        <ellipse cx="970" cy="690" rx="180" ry="54" fill="url(#warmGlow)" opacity=".35"/>
+
+        <!-- 整体暗角，营造照片般昏暖光影 -->
+        <rect x="0" y="0" width="1280" height="760" fill="url(#vignette)" pointer-events="none"/>
+      </svg>
+
+      <!-- 纸灯笼（暖黄内发光、竹骨横纹） -->
+      <div class="lantern lantern-left">
+        <svg viewBox="0 0 90 150" aria-hidden="true">
+          <defs>
+            <radialGradient id="lGlowL" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe09a" stop-opacity=".45"/><stop offset="1" stop-color="#ff9c38" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect x="43" y="0" width="4" height="34" fill="#24140b"/>
+          <ellipse cx="45" cy="80" rx="45" ry="62" fill="url(#lGlowL)"/>
+          <ellipse cx="45" cy="80" rx="34" ry="46" fill="#e0a24c"/>
+          <ellipse cx="45" cy="80" rx="27" ry="46" fill="#ffdd94" opacity=".72"/>
+          <g stroke="#a86a2a" stroke-width="1.3" opacity=".65">
+            <path d="M13 58 Q45 66 77 58M11 68 Q45 76 79 68M10 80 Q45 88 80 80M11 92 Q45 100 79 92M13 104 Q45 112 77 104"/>
+          </g>
+          <rect x="31" y="31" width="28" height="9" rx="2" fill="#24120a"/>
+          <rect x="31" y="120" width="28" height="9" rx="2" fill="#24120a"/>
+          <text x="45" y="96" font-size="36" text-anchor="middle" fill="#3a160c" font-family="'Noto Serif SC','Songti SC',serif" font-weight="700">酒</text>
+          <path d="M45 129v14" stroke="#a8452e" stroke-width="3"/>
+          <circle cx="45" cy="145" r="4" fill="#c9573a"/>
+        </svg>
+      </div>
+      <div class="lantern lantern-right">
+        <svg viewBox="0 0 90 150" aria-hidden="true">
+          <defs>
+            <radialGradient id="lGlowR" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe09a" stop-opacity=".45"/><stop offset="1" stop-color="#ff9c38" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect x="43" y="0" width="4" height="34" fill="#24140b"/>
+          <ellipse cx="45" cy="80" rx="45" ry="62" fill="url(#lGlowR)"/>
+          <ellipse cx="45" cy="80" rx="34" ry="46" fill="#d39344"/>
+          <ellipse cx="45" cy="80" rx="27" ry="46" fill="#ffd58a" opacity=".68"/>
+          <g stroke="#9c6126" stroke-width="1.3" opacity=".65">
+            <path d="M13 58 Q45 66 77 58M11 68 Q45 76 79 68M10 80 Q45 88 80 80M11 92 Q45 100 79 92M13 104 Q45 112 77 104"/>
+          </g>
+          <rect x="31" y="31" width="28" height="9" rx="2" fill="#24120a"/>
+          <rect x="31" y="120" width="28" height="9" rx="2" fill="#24120a"/>
+          <text x="45" y="96" font-size="34" text-anchor="middle" fill="#3a160c" font-family="'Noto Serif SC','Songti SC',serif" font-weight="700">祭</text>
+          <path d="M45 129v14" stroke="#a8452e" stroke-width="3"/>
+          <circle cx="45" cy="145" r="4" fill="#c9573a"/>
+        </svg>
+      </div>
+
+      <!-- 顶部信息 -->
+      <header class="tavern-hud">
+        <button class="player-badge" id="playerBadge" title="查看麾下武将">
+          <span class="pb-avatar"><img id="hudPlayerImg" alt=""></span>
+          <span class="pb-info">
+            <span class="pb-name" id="hudPlayerName">织田信长</span>
+            <span class="pb-sub"><span class="coin">◉</span> <b id="hudMoney">10000</b> 贯 · 所辖 <b id="hudRecruits">1</b> 将</span>
+          </span>
+          <span class="pb-switch">更换</span>
+        </button>
+        <div class="hud-right">
+          <button id="btnJoinTable" class="btn-gold small">加入牌桌</button>
+          <button id="btnRules" class="btn-wood">牌规</button>
+          <button id="btnSettings" class="btn-wood gear"><span class="gear-ico">⚙</span> 设置</button>
+        </div>
+      </header>
+
+      <!-- 酒保 -->
+      <div id="bartenderSlot" class="plaque bartender-plaque" title="酒保 · 惠琼（点击交谈）">
+        <div class="plaque-frame">
+          <img id="bartenderImg" alt="酒保">
+          <div class="plaque-shine"></div>
+        </div>
+        <div class="plaque-plate">
+          <span class="pp-name">酒保 · 惠琼</span>
+          <span class="pp-sub"><span class="coin">◉</span> <b id="bartenderChips">0</b> 贯</span>
+        </div>
+      </div>
+
+      <!-- 吧台内两位武将席位 -->
+      <div id="seatSlot0" class="plaque seat-plaque seat-0"></div>
+      <div id="seatSlot1" class="plaque seat-plaque seat-1"></div>
+
+      <!-- 酒馆外两个席位 -->
+      <div id="outsideSlot0" class="plaque outside-plaque outside-0"></div>
+      <div id="outsideSlot1" class="plaque outside-plaque outside-1"></div>
+      <div class="outside-hint">点击酒馆外的落魄武将，可邀其加入麾下</div>
+    </section>
+
+    <!-- ============ 牌桌 ============ -->
+    <section id="screen-table" class="screen hidden">
+      <div class="table-bg"></div>
+      <header class="table-hud">
+        <div class="th-left">
+          <span class="hand-no">第 <b id="handNoLabel">1</b> 局</span>
+          <span class="th-sep"></span>
+          <span>底注 <b>100</b> 贯</span>
+          <span class="th-sep"></span>
+          <span>庄家：<b id="dealerLabel">—</b></span>
+        </div>
+        <div class="pot-box">
+          <span class="pot-label">底 池</span>
+          <span class="pot-val"><b id="potValue">0</b><i>贯</i></span>
+        </div>
+        <div class="th-right">
+          <button id="btnTableRules" class="btn-wood small">牌规</button>
+          <button id="btnLeaveTable" class="btn-wood small">离桌</button>
+        </div>
+      </header>
+
+      <div id="tableRows" class="table-rows"></div>
+
+      <div class="action-panel">
+        <div class="action-left">
+          <div class="you-line">
+            <span class="yl-label">你的牌势</span>
+            <span id="handHint" class="yl-value">—</span>
+          </div>
+          <div class="round-hint" id="roundHint">牌局即将开始…</div>
+          <div class="log" id="logBox"></div>
+        </div>
+        <div class="action-right">
+          <div class="chips-row" id="chipsRow">
+            <span class="cr-label">加注额</span>
+            <button class="chip-btn" data-amt="100"><i></i>100</button>
+            <button class="chip-btn active" data-amt="200"><i></i>200</button>
+            <button class="chip-btn" data-amt="500"><i></i>500</button>
+            <button class="chip-btn" data-amt="1000"><i></i>1000</button>
+          </div>
+          <div class="btns-row">
+            <button id="btnFold" class="act-btn fold" disabled>弃 牌</button>
+            <button id="btnCall" class="act-btn call" disabled>跟 注</button>
+            <button id="btnRaise" class="act-btn raise" disabled>加 注</button>
+            <button id="btnAllin" class="act-btn allin" disabled>全 押</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="resultLayer" class="result-layer hidden"></div>
+    </section>
+
+    <!-- 弹窗与提示 -->
+    <div id="modalLayer"></div>
+    <div id="toastLayer"></div>
+  </div>
+</div>
+
+<div class="rotate-tip"><div><b>请将手机横屏</b><span>以获得最佳酒场视野</span></div></div>
+
+<script src="data.js"></script>
+<script src="bios.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

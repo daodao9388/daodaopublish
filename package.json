@@ -1,0 +1,9 @@
+{
+  "name": "sengoku-game-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "日本战国版霸王的大陆 - 游戏发布与交流站点",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

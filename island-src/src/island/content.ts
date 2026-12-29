@@ -1,0 +1,195 @@
+/**
+ * 岛上每个地点对应的内容。规则：房子放成套的，船放新来的，小岛放系列。
+ * 文章与日报来自构建时注入的数据（index.astro），课程与视频链接在 LINKS 里手工维护。
+ */
+import type { View } from '@/island/config';
+import { BILIBILI_SPACE, FEATURED, ISLAND_FILM, RECENT_VIDEOS, videoUrl } from '@/island/videos';
+
+export interface IslandPost { title: string; summary: string; date: string; url: string }
+export interface IslandDaily { date: string; issueNo: number; count: number; url: string; headlines: string[] }
+export interface IslandData {
+  posts: IslandPost[];
+  postCount: number;
+  daily: IslandDaily | null;
+  issueCount: number;
+  /** 给码头钓鱼的岛民「钓」的旧文章：从一个月前往回均匀抽样。 */
+  archive: { title: string; url: string; date: string }[];
+  /** 专题（渔港夜市一个摊位一个）：篇数和最新一篇。 */
+  topics: IslandTopic[];
+}
+export interface IslandTopic { slug: string; name: string; count: number; url: string; latest: { title: string; url: string } | null }
+
+/** 外部链接。值为 null 表示还没有可公开的地址：卡片不出按钮，只写"即将上架"。 */
+export const LINKS = {
+  bilibili: BILIBILI_SPACE,
+};
+/** 公众号二维码（public/island/wechat-qr.jpg，344×344）。 */
+export const WECHAT_QR = '/island/wechat-qr.jpg';
+
+const videoItem = (v: (typeof RECENT_VIDEOS)[number]): CardItem => ({ label: v.title, sub: `B 站 · ${v.date}`, url: videoUrl(v.bvid) });
+
+/** play：B 站 bvid，点了在页面里的播放窗放、不跳走（url 留给新标签页打开）。 */
+export interface CardItem { label: string; sub?: string; url?: string | null; play?: string }
+export interface Card {
+  eyebrow: string;
+  title: string;
+  lede: string;
+  items: CardItem[];
+  cta?: { label: string; url: string; external?: boolean };
+  /** 卡片里的一张图（比如公众号二维码）。 */
+  image?: { src: string; alt: string; caption: string; size: number };
+  /** 卡片底部的次要链接，一行排开。 */
+  links?: { label: string; url: string }[];
+  note?: string;
+}
+export type PlaceId = 'lighthouse' | 'press' | 'keeper' | 'shipyard' | 'cinema' | 'market' | 'next' | 'pencil' | 'ship' | 'mail';
+export interface Place {
+  id: PlaceId;
+  name: string;
+  /** 路牌挂在哪（世界坐标）。船类地点的路牌跟着船走，这里留空。 */
+  anchor?: [number, number, number];
+  view?: View;
+  /** 是否出现在底部航海图 dock 里。 */
+  dock: boolean;
+  /** 在画布上点多近（水平米数）算点中它；占地大的地点（整条夜市街）比默认的大。 */
+  pickRadius?: number;
+  card: (d: IslandData) => Card;
+}
+
+const latestPost = (d: IslandData) => d.posts[0];
+
+export const PLACES: Place[] = [
+  {
+    id: 'lighthouse', name: '灯塔', anchor: [30, 15.2, 0], dock: true,
+    view: { look: [26, 7, 1], dist: 46, az: 1.3, tilt: 0.3 },
+    card: (d) => ({
+      eyebrow: 'LIGHTHOUSE · 最新信号',
+      title: '灯塔',
+      lede: '岛上的主角。夜里亮灯，光束会停在最近更新的地方。现在照着的是：',
+      items: [
+        ...(latestPost(d) ? [{ label: latestPost(d).title, sub: `新文章 · ${latestPost(d).date}`, url: latestPost(d).url }] : []),
+        ...(d.daily ? [{ label: `开发记录第 ${d.daily.issueNo} 期 · ${d.daily.count} 条`, sub: d.daily.date, url: d.daily.url }] : []),
+        { label: '查看上手指南', sub: '安装、开局、战场与反馈', url: '/handbook/' },
+      ],
+    }),
+  },
+  {
+    id: 'press', name: '岛刊社', anchor: [-3, 9.4, 13.6], dock: true,
+    view: { look: [-3, 4, 15], dist: 58, az: 0.32, tilt: 0.42 },
+    card: (d) => ({
+      eyebrow: 'ISLAND PRESS · 开发日志',
+      title: '岛刊社',
+      lede: `${d.postCount} 篇开发日志、${d.issueCount} 期开发记录都收在这里。记录制作进度和玩法设计。`,
+      items: d.posts.slice(0, 5).map((p) => ({ label: p.title, sub: p.date, url: p.url })),
+      cta: { label: '翻阅全部日志', url: '/archive/' },
+      links: [{ label: '专题', url: '/topics/' }, { label: '开发记录', url: '/daily/' }],
+    }),
+  },
+  {
+    id: 'keeper', name: '岛主小屋', anchor: [-2, 9.8, -3], dock: true,
+    view: { look: [-3, 6, -4], dist: 38, az: 0.9, tilt: 0.52 },
+    // 岛主小屋管「关注」：二维码放大放前面，按钮直接去 B 站关注；课程都在船坞，这里不重复
+    card: () => ({
+      eyebrow: 'ISLAND KEEPER · 支持刀刀',
+      title: '岛主小屋',
+      lede: '游戏是业余时间做的爱好者作品，免费发布。如果让你找回当年的快乐，欢迎请我喝杯咖啡。',
+      image: { src: WECHAT_QR, alt: '收款码', caption: '微信扫码，请我喝杯咖啡', size: 180 },
+      items: [
+        { label: '游戏演示视频', sub: 'B 站 · 实际游玩画面', url: LINKS.bilibili },
+        { label: '查看上手指南', sub: '安装、开局、战场与反馈', url: '/handbook/' },
+        { label: '百度网盘下载', sub: 'Windows + 安卓 · 提取码 4baw', url: 'https://pan.baidu.com/s/1Wz2ZhcC4irQpwxinp3vzaw?pwd=4baw' },
+      ],
+      cta: { label: '去 B 站看视频', url: LINKS.bilibili, external: true },
+      links: [{ label: '认识刀刀', url: '/about/' }, { label: '开发日志', url: '/archive/' }],
+    }),
+  },
+  {
+    id: 'shipyard', name: '船坞', anchor: [-25, 7.8, 9], dock: true,
+    view: { look: [-24, 2.5, 10], dist: 36, az: -0.9, tilt: 0.4 },
+    // 船坞管「课程」：水面上一艘船一门课（landmarks.ts 按 FEATURED 摆船），卡片也按 FEATURED 列
+    card: () => ({
+      eyebrow: 'SHIPYARD · 下载',
+      title: '下载船坞',
+      lede: `水面上泊着的 ${FEATURED.length} 艘船，对应游戏本体、安装包、演示视频和开源小岛。点一艘直接过去。`,
+      items: FEATURED.map((c) => ({ label: c.title, sub: c.url ? c.status : '即将上架', url: c.url })),
+      cta: { label: '看视频与下载', url: '/videos/' },
+    }),
+  },
+  {
+    id: 'cinema', name: '放映台', anchor: [12, 6.6, 8], dock: true,
+    // 正对银幕（银幕在放片），观众席在镜头前
+    view: { look: [12, 3, 9], dist: 32, az: -0.2, tilt: 0.42 },
+    card: () => ({
+      eyebrow: 'CINEMA · B 站放映台',
+      title: '放映台',
+      lede: `银幕上正在放游戏演示片，点银幕或下面第一条就能带声音看完整版。`,
+      items: [
+        { label: ISLAND_FILM.title, sub: `游戏演示 · 在这里直接播放`, url: videoUrl(ISLAND_FILM.bvid), play: ISLAND_FILM.bvid },
+        ...RECENT_VIDEOS.filter((v) => v.bvid !== ISLAND_FILM.bvid).map(videoItem),
+      ],
+      cta: { label: '看游戏视频', url: '/videos/' },
+      links: [{ label: 'B 站视频', url: LINKS.bilibili }],
+    }),
+  },
+  {
+    // 锚点和机位对着夜市街的中点（market-plan.ts 的 laneAt(LANE_LEN / 2, 0)，check:island 会核对）
+    id: 'market', name: '渔港夜市', anchor: [-14.8, 5.4, 29.1], dock: true, pickRadius: 7.5,
+    view: { look: [-14.8, 2, 29.4], dist: 30, az: 0.15, tilt: 0.42 },
+    card: (d) => ({
+      eyebrow: 'NIGHT MARKET · 按话题逛',
+      title: '渔港夜市',
+      lede: '一个专题一个摊位。白天这里是渔港，天黑灯一亮，摊子全开张——挑个话题，一路翻下去。',
+      items: d.topics.map((t) => ({ label: t.name, sub: `${t.count} 篇${t.latest ? ` · 最新：${t.latest.title}` : ''}`, url: t.url })),
+      cta: { label: '全部专题', url: '/topics/' },
+    }),
+  },
+  {
+    id: 'next', name: '无名岛', anchor: [56, 6.4, 26], dock: true,
+    view: { look: [56, 2, 26], dist: 34, az: 1.0, tilt: 0.42 },
+    card: () => ({
+      eyebrow: 'NEXT ISLAND · 下一作',
+      title: '下一座岛',
+      lede: '下一部作品还在酝酿，先留一座空岛。做出来就在这里靠岸。',
+      items: [],
+      note: '敬请期待',
+    }),
+  },
+  {
+    id: 'pencil', name: '彩铅屿', anchor: [-50, 7, 30], dock: true,
+    view: { look: [-50, 2, 30], dist: 34, az: -0.75, tilt: 0.42 },
+    card: () => ({
+      eyebrow: 'PENCIL ISLET · 视频',
+      title: '游戏视频',
+      lede: '游戏演示与制作记录。',
+      items: RECENT_VIDEOS.map(videoItem),
+      cta: { label: '去 B 站看视频', url: LINKS.bilibili, external: true },
+    }),
+  },
+  {
+    id: 'ship', name: '新文章', dock: false,
+    card: (d) => {
+      const p = latestPost(d);
+      return {
+        eyebrow: 'NEW ARRIVAL · 刚靠岸',
+        title: p ? p.title : '新文章',
+        lede: p ? p.summary : '',
+        items: [],
+        ...(p ? { cta: { label: '读这一篇', url: p.url } } : {}),
+        note: p ? `每篇新文章是一艘船，开到岛刊社的码头靠岸 · ${p.date}` : undefined,
+      };
+    },
+  },
+  {
+    id: 'mail', name: '日报邮船', dock: false,
+    view: { look: [-2.7, 1, 31], dist: 30, az: -0.5, tilt: 0.35 },
+    card: (d) => ({
+      eyebrow: 'DAILY MAIL · 开发记录',
+      title: d.daily ? `开发记录第 ${d.daily.issueNo} 期` : '开发记录',
+      lede: d.daily ? `${d.daily.date} · ${d.daily.count} 条制作进度。` : '',
+      items: (d.daily?.headlines ?? []).map((h) => ({ label: h })),
+      ...(d.daily ? { cta: { label: '读今天的日报', url: d.daily.url } } : {}),
+    }),
+  },
+];
+
+export const placeById = (id: string) => PLACES.find((p) => p.id === id);

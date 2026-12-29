@@ -1,0 +1,109 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+---
+
+<Base
+  title="上手指南 · 刀刀的小岛"
+  description="日本战国版霸王的大陆：安装、操作与常见问题（整理中）。"
+>
+  <PageHero place="岛上资料室 · GUIDE" title="上手指南" desc="安装、操作与常见问题，整理中。" />
+
+  <div class="hb-wrap">
+    <section class="panel">
+      <div class="panel-b" id="hbList">
+        <p class="hb-empty">加载中…</p>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style is:global>
+  .hb-wrap { max-width: 920px; margin: 0 auto; }
+  .hb-empty { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.9; }
+  .hb-item { border-bottom: 1px solid var(--line); padding: 4px 0; }
+  .hb-item:last-child { border-bottom: 0; }
+  .hb-item summary {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 14px 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  .hb-item summary::-webkit-details-marker { display: none; }
+  .hb-item summary::marker { content: ''; }
+  .hb-item summary:hover .hb-title { color: var(--accent); }
+  .hb-no {
+    flex-shrink: 0;
+    padding-top: 2px;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .hb-head { display: flex; flex-direction: column; gap: 3px; }
+  .hb-title { color: var(--ink); font-weight: 700; font-size: 17px; line-height: 1.5; }
+  .hb-sub { color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+  .hb-body { padding: 0 0 18px 0; color: var(--ink); font-size: 15.5px; line-height: 1.9; }
+  .hb-body p { margin: 0 0 12px; }
+  .hb-body p:last-child { margin-bottom: 0; }
+  .hb-body ul { margin: 0 0 12px; padding-left: 1.4em; }
+  .hb-body li { margin-bottom: 4px; }
+</style>
+
+<script>
+  (async function () {
+    const root = document.getElementById('hbList');
+    if (!root) return;
+
+    const esc = (value) =>
+      String(value == null ? '' : value).replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+
+    const rich = (text) =>
+      String(text || '')
+        .trim()
+        .split(/\n{2,}/)
+        .filter((block) => block.trim())
+        .map((block) => {
+          const lines = block.split('\n').map((line) => line.trim()).filter(Boolean);
+          if (lines.length && lines.every((line) => /^[-*]\s+/.test(line))) {
+            return '<ul>' + lines.map((line) => '<li>' + esc(line.replace(/^[-*]\s+/, '')) + '</li>').join('') + '</ul>';
+          }
+          return '<p>' + lines.map(esc).join('<br>') + '</p>';
+        })
+        .join('');
+
+    try {
+      const response = await fetch('/api/island', { headers: { Accept: 'application/json' } });
+      const data = await response.json();
+      const chapters = (data && data.island && data.island.handbook) || [];
+      if (!chapters.length) {
+        root.innerHTML = '<p class="hb-empty">暂无内容。</p>';
+        return;
+      }
+      root.innerHTML = chapters
+        .map((chapter, index) =>
+          '<details class="hb-item"' + (index === 0 ? ' open' : '') + '>' +
+            '<summary>' +
+              '<span class="hb-no">' + esc(chapter.no || String(index + 1).padStart(2, '0')) + '</span>' +
+              '<span class="hb-head">' +
+                '<span class="hb-title">' + esc(chapter.title) + '</span>' +
+                '<span class="hb-sub">' + esc(chapter.desc || '') + '</span>' +
+              '</span>' +
+            '</summary>' +
+            '<div class="hb-body">' + rich(chapter.body) + '</div>' +
+          '</details>'
+        )
+        .join('');
+    } catch (error) {
+      root.innerHTML = '<p class="hb-empty">内容加载失败，请刷新重试。</p>';
+    }
+  })();
+</script>

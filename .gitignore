@@ -1,0 +1,7 @@
+# 运行时数据（含后台密码哈希、留言与访客 IP，禁止提交到公开仓库）
+data/db.json
+
+# 依赖与日志
+node_modules/
+*.log
+.DS_Store

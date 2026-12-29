@@ -1,0 +1,111 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+
+const WORKS = [
+  { title: '日本战国版霸王的大陆', desc: 'Windows 与安卓安装包，百度网盘免费下载。', href: 'https://pan.baidu.com/s/1Wz2ZhcC4irQpwxinp3vzaw?pwd=4baw', go: '去下载 ↗', external: true },
+  { title: '游戏演示视频', desc: '实际游玩画面、战场演出与专属战法。', href: 'https://www.bilibili.com/video/BV1Any3zeETL', go: '看视频 ↗', external: true },
+  { title: '这座 3D 小岛', desc: '首页那座岛，能钓鱼、滑板、拍蚊子。代码开源。', href: 'https://github.com/xiaowuzicode/xiaodao-island', go: '看代码 ↗', external: true },
+];
+---
+
+<Base title="关于 · 刀刀的小岛">
+  <PageHero place="岛主小屋 · ISLAND KEEPER" title="关于刀刀" desc="业余时间做游戏的爱好者，《日本战国版霸王的大陆》作者。" />
+  <div class="about-grid">
+    <div class="stack">
+      <section class="panel">
+        <h2 class="panel-h">关于我 <span class="en">ABOUT ME</span></h2>
+        <div class="panel-b" id="islandAboutBody">
+          <p>
+            你好，我是刀刀。非常喜欢玩三国志和信长之野望系列，其中 FC《三国志II 霸王的大陆》
+            是童年经典。看到有大神用 HD-2D 风格重制了霸王的大陆，玩了以后又找回童年通宵战斗的快乐，
+            于是站在开源的肩膀上，做了这个日本战国版。
+          </p>
+          <p>
+            纯粹自娱自乐，不喜勿喷。游戏免费发布，业余时间慢慢做，还在持续优化测试中。
+            遇到 bug 或者有玩法建议，欢迎在网站留言板告诉我。
+          </p>
+          <p>
+            声明：本作为爱好者非商业二创，与原作及其版权方无关；立绘由 AI 生成；如有侵权请联系删除。
+          </p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-h">我做的东西 <span class="en">WORKS</span></h2>
+        <div class="panel-b">
+          <ul class="works">
+            {
+              WORKS.map((w) => (
+                <li>
+                  <a href={w.href} target={w.external ? '_blank' : undefined} rel={w.external ? 'noopener' : undefined}>
+                    <b>{w.title}</b>
+                    <i>{w.go}</i>
+                    <small>{w.desc}</small>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <div class="stack">
+      <section class="panel">
+        <h2 class="panel-h">找到我 <span class="en">FOLLOW</span></h2>
+        <div class="panel-b">
+          <div class="qr-pair">
+            <figure>
+              <img class="qr" src="/island/wechat-qr.jpg" width="160" height="160" alt="收款码" loading="lazy" />
+              <figcaption>请我喝杯咖啡<br />游戏免费，随缘支持</figcaption>
+            </figure>
+          </div>
+          <ul class="kv" style="margin-top: 14px;">
+            <li><span>B 站</span> <a href="https://www.bilibili.com/video/BV1Any3zeETL">游戏演示视频 ↗</a></li>
+            <li><span>下载</span> <a href="https://pan.baidu.com/s/1Wz2ZhcC4irQpwxinp3vzaw?pwd=4baw">百度网盘（提取码 4baw） ↗</a></li>
+            <li><span>反馈</span> <a href="/">回到首页留言</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-h">为什么有这个站 <span class="en">WHY</span></h2>
+        <div class="panel-b">
+          <p>
+            游戏需要一个能长期放下载、放更新日志、收反馈的地方。这里就是它：免费发布，
+            玩法以原版为基准，持续优化测试中。
+          </p>
+        </div>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<script>
+  (async function () {
+    const box = document.getElementById('islandAboutBody');
+    if (!box) return;
+    try {
+      const response = await fetch('/api/island', { headers: { Accept: 'application/json' } });
+      const data = await response.json();
+      const about = data && data.island && data.island.about;
+      if (!Array.isArray(about)) return;
+      const esc = (value) =>
+        String(value == null ? '' : value).replace(/[&<>"']/g, (ch) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        }[ch]));
+      box.innerHTML = about
+        .map((paragraph) => String(paragraph || '').trim())
+        .filter(Boolean)
+        .map((paragraph) => '<p>' + esc(paragraph).replace(/\n/g, '<br>') + '</p>')
+        .join('');
+    } catch (error) {
+      /* 保留默认文案 */
+    }
+  })();
+</script>
