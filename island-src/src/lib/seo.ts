@@ -2,7 +2,7 @@
  * 给搜索引擎看的结构化数据（schema.org JSON-LD）：网站、作者、文章、面包屑。
  * 只描述页面上真实存在的信息，不夸大。
  */
-const SITE = 'https://a0d52e0a7f2c9ed42.app.workbuddy.host';
+const SITE = '';
 const abs = (path: string) => new URL(path, SITE).toString();
 
 /** 作者：用品牌名「刀刀的小岛」，同一个人在 B 站的主页用 sameAs 关联起来。 */

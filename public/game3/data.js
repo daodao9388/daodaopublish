@@ -341,12 +341,6 @@ function pickQuote(charId, key) {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
-// 公网发布时每个图片请求都需携带 sharecode，此处统一为武将头像补参（幂等）
-if (typeof window !== 'undefined' && window.sgUrl) {
-  Object.keys(CHARS).forEach(function (k) {
-    if (CHARS[k] && CHARS[k].img) CHARS[k].img = window.sgUrl(CHARS[k].img);
-  });
-}
 
 if (typeof module !== 'undefined') {
   module.exports = { CHARS, CHAR_IDS, PLAYER_POOL, BARTENDER_ID, pickQuote };

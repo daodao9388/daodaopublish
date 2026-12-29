@@ -20,7 +20,7 @@ function rehypeLazyImages() {
 }
 
 export default defineConfig({
-  site: 'https://a0d52e0a7f2c9ed42.app.workbuddy.host',
+  site: '',
   integrations: [sitemap()],
   // 样式直接写进 HTML：国内访问 Vercel 时每多一个请求就多一次卡住的机会，
   // 曾出现 HTML 到了、CSS 没到，页面只剩光秃秃的文字和链接。样式每页只有几 KB，内联更稳。

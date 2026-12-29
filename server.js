@@ -515,8 +515,8 @@ function resolveStatic(root, rel) {
 
 const ISLAND_TEXT_EXT = new Set(['.html', '.htm', '.js', '.json', '.css', '.txt', '.xml', '.svg']);
 
-// 公网发布链接的固定分享码（可通过环境变量覆盖）
-const SHARE_CODE = process.env.SHARE_CODE || 'ABTKOKCYZF';
+// 可选：仅当部署在需要分享码的网关后才设置 SHARE_CODE 环境变量；默认完全独立，不注入任何分享码
+const SHARE_CODE = process.env.SHARE_CODE || '';
 
 // 兼容注入：公网网关要求每个请求都带 sharecode，否则返回 403「链接不完整」。
 // 主页面带了参数，但页面内的 CSS/JS/图片/API/iframe 子请求默认不带，
@@ -574,6 +574,7 @@ const SHARE_BOOT_SCRIPT = `<script>
 </script>`;
 
 function injectShareCompat(html) {
+  if (!SHARE_CODE) return html;
   // 注入引导脚本到 <head> 起始处（须早于其他脚本执行）
   if (/<head[^>]*>/i.test(html)) {
     html = html.replace(/<head([^>]*)>/i, '<head$1>' + SHARE_BOOT_SCRIPT);

@@ -1207,12 +1207,6 @@ function pickQuote(charId, key) {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
-// 公网发布时每个图片请求都需携带 sharecode，此处统一为武将头像补参（幂等）
-if (typeof window !== 'undefined' && window.sgUrl) {
-  Object.keys(CHARS).forEach(function (k) {
-    if (CHARS[k] && CHARS[k].img) CHARS[k].img = window.sgUrl(CHARS[k].img);
-  });
-}
 
 if (typeof module !== 'undefined') {
   module.exports = { CHARS, CHAR_IDS, PLAYER_POOL, BARTENDER_ID, pickQuote };
@@ -2069,11 +2063,11 @@ if (typeof module !== 'undefined') {
   function renderTavern() {
     if (!state) return;
     const c = CHARS[state.playerId];
-    $('#hudPlayerImg').src = window.sgUrl ? window.sgUrl(c.img) : c.img;
+    $('#hudPlayerImg').src = c.img;
     $('#hudPlayerName').textContent = c.name;
     $('#hudMoney').textContent = fmt(state.money);
     $('#hudRecruits').textContent = state.recruited.length;
-    $('#bartenderImg').src = window.sgUrl ? window.sgUrl(CHARS[BARTENDER_ID].img) : CHARS[BARTENDER_ID].img;
+    $('#bartenderImg').src = CHARS[BARTENDER_ID].img;
     $('#bartenderChips').textContent = fmt(state.bartender.chips);
     $('#bartenderSlot').classList.toggle('broke', state.bartender.chips <= 0);
 

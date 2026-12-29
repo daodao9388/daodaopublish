@@ -1,0 +1,208 @@
+{
+  "ok": true,
+  "home": {
+    "siteTitle": "刀刀发布站",
+    "heroEyebrow": "",
+    "heroTitle": "刀刀发布站·免费发布",
+    "heroSubtitle": "业余开发，自娱自乐。",
+    "footerText": "业余爱好作品 · 免费发布 · 非商业二创",
+    "pinnedLog": {
+      "title": "日本战国版霸王的大陆",
+      "date": "2026-12-06",
+      "videoBvid": "BV1Any3zeETL",
+      "videoUrl": "https://www.bilibili.com/video/BV1Any3zeETL/?spm_id_from=333.1387.list.card_archive.click&vd_source=4f1f6a317450dd014fab48bb0e08a528",
+      "content": "非常喜欢玩三国志和信长之野望系列。其中 FC《三国志II 霸王的大陆》是童年经典，恰逢看到有大神 @拉面家里做 用 HD-2D 风格重制了霸王的大陆，玩了以后非常惊喜又找回童年通宵战斗的快乐。\n\n站在@拉面家里做 开源的肩膀上自制了日本战国系列。纯粹自娱自乐不喜勿喷。\n\n- 自制1560年桶狭间奇袭起的两百多位日本战国人物。\n- 知名日本战国人物增加手绘头像，其余武将使用信长之野望 9 的头像。\n- 增加开局可选势力至 14 家。\n- 在大神开源文件的基础上将地图从中国大陆改到日本。自制日本地图，增加三十座日本城市。\n- 增加军属性铁炮兵“铁”，增加铁炮兵，威力更强但是需要间隔装弹且近身威力大减。\n- 增加符合日本战国风格的战场计略。\n- 增加十多位知名武将专属战斗技能，如织田信长“三段击”、武田信玄“风林火山”、上杉谦信“军神”等。\n- 增加知名历史事件如“桶狭间之战”、“永禄之变”等，提高代入感。\n- 主要玩法以原版为基准。\n- 持续优化测试中，欢迎反馈bug。\n\n再次感谢 拉面家里做 @bilibili / tyrion @小红书（拉面原版开发日志→：https://vibe-game-maker.pages.dev/devlog/）\n\n声明：本作为爱好者非商业二创，与原作及其版权方无关；立绘由 AI 生成��如有侵权请联系删除。",
+      "coffeeText": "☕ 游戏是业余时间做的爱好者作品，免费发布。如果让你找回当年的快乐，欢迎请我喝杯咖啡。你们的支持是我制作的动力！",
+      "qrcode": "/assets/qrcode.jpg",
+      "downloadTitle": "Windows/Mac、安卓安装包",
+      "downloadUrl": "https://pan.baidu.com/s/1Wz2ZhcC4irQpwxinp3vzaw?pwd=4baw",
+      "downloadCode": "4baw"
+    },
+    "game2": {
+      "title": "天下布武-战国世记",
+      "date": "2026-12-14",
+      "image": "/uploads/mxsjqh2aufrvc3.png",
+      "content": "设想的是分为城下町 3D 建设和大地图军事界面，有点类似《信长之野望 11 天下创世》+《三国志 9》，目前基本功能已经实现，自己已打通关一遍，正在做优化和数据平衡。"
+    },
+    "game3": {
+      "title": "战国梭哈",
+      "date": "2026-12-22",
+      "image": "/uploads/suoha-cover.jpg",
+      "playUrl": "/game3/index.html",
+      "content": "日本战国和梭哈有没有搞头？！🤣乱世酒场，以牌会友，邀入麾下，共图天下。16 位战国武将可收集，点击图片即可全屏开玩。"
+    },
+    "support": {
+      "coffeeText": "☕ 游戏和工具是业余时间做的爱好者作品，免费发布。如果让你找回当年的快乐/帮助到你，欢迎请我喝杯奶茶。你们的支持是我制作的动力！",
+      "qrcode": "/assets/qrcode.jpg"
+    },
+    "entries": [
+      {
+        "id": "sengoku",
+        "group": "game",
+        "menuTitle": "日本战国霸王的大陆",
+        "title": "日本战国版霸王的大陆",
+        "date": "2026-12-06",
+        "badge": "✅",
+        "status": "done",
+        "mediaType": "video",
+        "image": "",
+        "videoBvid": "BV1Any3zeETL",
+        "videoUrl": "https://www.bilibili.com/video/BV1Any3zeETL/?spm_id_from=333.1387.list.card_archive.clickvd_source=4f1f6a317450dd014fab48bb0e08a528",
+        "playUrl": "",
+        "content": "非常喜欢玩三国志和信长之野望系列。其中 FC《三国志II 霸王的大陆》是童年经典，恰逢看到有大神 @拉面家里做 用 HD-2D 风格重制了霸王的大陆，玩了以后非常惊喜又找回童年通宵战斗的快乐。\n\n站在@拉面家里做 开源的肩膀上自制了日本战国系列。纯粹自娱自乐不喜勿喷。\n\n- 自制1560年桶狭间奇袭起的两百多位日本战国人物。\n- 知名日本战国人物增加手绘头像，其余武将使用信长之野望 9 的头像。\n- 增加开局可选势力至 14 家。\n- 在大神开源文件的基础上将地图从中国大陆改到日本。自制日本地图，增加三十座日本城市。\n- 增加军属性铁炮兵“铁”，增加铁炮兵，威力更强但是需要间隔装弹且近身威力大减。\n- 增加符合日本战国风格的战场计略。\n- 增加十多位知名武将专属战斗技能，如织田信长“三段击”、武田信玄“风林火山”、上杉谦信“军神”等。\n- 增加知名历史事件如“桶狭间之战”、“永禄之变”等，提高代入感。\n- 主要玩法以原版为基准。\n- 持续优化测试中，欢迎反馈bug。\n\n再次感谢 拉面家里做 @bilibili / tyrion @小红书（拉面原版开发日志→：https://vibe-game-maker.pages.dev/devlog/）\n\n声明：本作为爱好者非商业二创，与原作及其版权方无关；立绘由 AI 生成��如有侵权请联系删除。",
+        "showSupport": true,
+        "showDownload": true,
+        "coffeeText": "☕ 游戏是业余时间做的爱好者作品，免费发布。如果让你找回当年的快乐，欢迎请我喝杯咖啡。你们的支持是我制作的动力！",
+        "qrcode": "/assets/qrcode.jpg",
+        "downloadTitle": "Windows/Mac、安卓安装包",
+        "downloadUrl": "https://pan.baidu.com/s/1Wz2ZhcC4irQpwxinp3vzaw?pwd=4baw",
+        "downloadCode": "4baw"
+      },
+      {
+        "id": "sengoku2",
+        "group": "game",
+        "menuTitle": "战国世记",
+        "title": "天下布武-战国世记",
+        "date": "2026-12-14",
+        "badge": "⏱",
+        "status": "wip",
+        "mediaType": "image",
+        "image": "/uploads/mxsjqh2aufrvc3.png",
+        "videoBvid": "",
+        "videoUrl": "",
+        "playUrl": "",
+        "content": "设想的是分为城下町 3D 建设和大地图军事界面，有点类似《信长之野望 11 天下创世》+《三国志 9》，目前基本功能已经实现，自己已打通关一遍，正在做优化和数据平衡。",
+        "showSupport": true,
+        "showDownload": true,
+        "coffeeText": "",
+        "qrcode": "",
+        "downloadTitle": "",
+        "downloadUrl": "",
+        "downloadCode": ""
+      },
+      {
+        "id": "suoha",
+        "group": "game",
+        "menuTitle": "日本战国梭哈",
+        "title": "战国梭哈",
+        "date": "2026-12-22",
+        "badge": "✅",
+        "status": "done",
+        "mediaType": "play",
+        "image": "/uploads/suoha-cover.jpg",
+        "videoBvid": "",
+        "videoUrl": "",
+        "playUrl": "/game3/index.html",
+        "content": "日本战国和梭哈有没有搞头？！🤣乱世酒场，以牌会友，邀入麾下，共图天下。16 位战国武将可收集，点击图片即可全屏开玩。",
+        "showSupport": false,
+        "showDownload": false,
+        "coffeeText": "",
+        "qrcode": "",
+        "downloadTitle": "",
+        "downloadUrl": "",
+        "downloadCode": ""
+      },
+      {
+        "id": "nba",
+        "group": "tool",
+        "menuTitle": "NBA历史数据库",
+        "title": "NBA历史数据库",
+        "date": "",
+        "badge": "✅",
+        "status": "done",
+        "mediaType": "image",
+        "image": "",
+        "videoBvid": "",
+        "videoUrl": "",
+        "playUrl": "",
+        "content": "NBA 历史数据查询工具即将发布。",
+        "showSupport": true,
+        "showDownload": true,
+        "coffeeText": "",
+        "qrcode": "",
+        "downloadTitle": "NBA历史数据库",
+        "downloadUrl": "",
+        "downloadCode": ""
+      }
+    ],
+    "heroTitleSize": "76"
+  },
+  "logs": [
+    {
+      "id": "mxy2796btqiw2j",
+      "title": "日本战国和打牌有没有搞头？！！🤣",
+      "date": "2026-12-22",
+      "content": "日本战国和打牌有没有搞头？！<div>不管有没有搞头，反正先开玩再说！网页版已发布，点击即玩。</div>",
+      "format": "html",
+      "createdAt": 1797904974899
+    },
+    {
+      "id": "mxseqiva1rn48n",
+      "title": "感谢大家的打赏！希望能和大家一起找回当年纯粹的快乐！",
+      "date": "2026-12-18",
+      "content": "非常感谢大家的打赏，打赏金额多少真的不重要，看到自己业余时间制作的游戏能得到支持才是最开心的。也希望能和大家一起找回当年纯粹的快乐！",
+      "format": "html",
+      "createdAt": 1797563232262
+    },
+    {
+      "id": "mxmkygzao6vi8p",
+      "title": "新开发的日本战国题材游戏-《天下布武-战国世记》。",
+      "date": "2026-12-14",
+      "content": "<img src=\"/uploads/mxmkvnl88308vp.png\" alt=\"\"><div>设想的是分为城下町3D建设和大地图军事界面，有点类似信长之野望11天下创世+三国志9，目前基本功能已经实现，自己已打通关一遍，在做优化和数据平衡。</div>",
+      "format": "html",
+      "createdAt": 1797210883702,
+      "updatedAt": 1797228301750
+    },
+    {
+      "id": "mxeub3oplgee5t",
+      "title": "新开发日本战国题材游戏ing。",
+      "date": "2026-12-08",
+      "content": "这次的想法是把经营建造也纳入进来，分为内政城下町和大地图战略界面。\n听起来类似信长之野望11天下创世。\n目前正在进行城下町的开发，这些建筑模型要弄的漂亮好难😭\n没找到好的开源项目，暂时只能从0开始。",
+      "createdAt": 1796742860137
+    },
+    {
+      "id": "mxcxmaqygmq5yg",
+      "title": "新增Mac版本。",
+      "date": "2026-12-07",
+      "content": "新增Mac版本M芯片可玩。但是身边没有Mac电脑所以这个版本未经过实机测试，并且以后应该也不会对Mac版本进行更新。\n所以可以认为初版即终版。🤣",
+      "createdAt": 1796627489002
+    },
+    {
+      "id": "mxmy84k5zo9qz10c",
+      "title": "日本战国版霸王的大陆",
+      "date": "2026-12-06",
+      "content": "<p>非常喜欢玩三国志和信长之野望系列。其中 FC《三国志II 霸王的大陆》是童年经典，恰逢看到有大神 @拉面家里做 用 HD-2D 风格重制了霸王的大陆，玩了以后非常惊喜又找回童年通宵战斗的快乐。</p><p>站在@拉面家里做 开源的肩膀上自制了日本战国系列。纯粹自娱自乐不喜勿喷。</p><ul><li>自制1560年桶狭间奇袭起的两百多位日本战国人物。</li><li>知名日本战国人物增加手绘头像，其余武将使用信长之野望 9 的头像。</li><li>增加开局可选势力至 14 家。</li><li>在大神开源文件的基础上将地图从中国大陆改到日本。自制日本地图，增加三十座日本城市。</li><li>增加军属性铁炮兵“铁”，增加铁炮兵，威力更强但是需要间隔装弹且近身威力大减。</li><li>增加符合日本战国风格的战场计略。</li><li>增加十多位知名武将专属战斗技能，如织田信长“三段击”、武田信玄“风林火山”、上杉谦信“军神”等。</li><li>增加知名历史事件如“桶狭间之战”、“永禄之变”等，提高代入感。</li><li>主要玩法以原版为基准。</li><li>持续优化测试中，欢迎反馈bug。</li></ul><p>再次感谢 拉面家里做 @bilibili / tyrion @小红书（拉面原版开发日志→：https://vibe-game-maker.pages.dev/devlog/）</p><p>声明：本作为爱好者非商业二创，与原作及其版权方无关；立绘由 AI 生成；如有侵权请联系删除。</p>",
+      "format": "html",
+      "createdAt": 1798513598292
+    }
+  ],
+  "messages": [
+    {
+      "id": "mxwu774wid7b91",
+      "username": "信野粉",
+      "content": "大佬的日本战国新作什么时候能试玩？",
+      "createdAt": 1797831069152,
+      "public": true,
+      "reply": "谢谢关注！基本功能都已实现，目前在让界面UI更加清晰便捷，减少繁琐不必要的操作，以及最关键的数值平衡。",
+      "repliedAt": 1797831157532
+    },
+    {
+      "id": "mxh9cjpdapdldv",
+      "username": "爱好者",
+      "content": "井伊直虎是女的",
+      "createdAt": 1796889054145,
+      "public": true,
+      "reply": "谢谢纠正！游戏头像错误的使用了井伊直亲的头像。会在下一个大版本中修复。",
+      "repliedAt": 1796890506051
+    },
+    {
+      "id": "mxdcns8efgugdg",
+      "username": "万厉战争",
+      "content": "作者大大，再加个明朝和朝鲜呗",
+      "createdAt": 1796652752558,
+      "public": true,
+      "reply": "地图上已经预留了朝鲜的位置，有增加朝鲜的想法。目前先完善日本本岛的内容，同时在着手做新的日本战国题材游戏。谢谢！",
+      "repliedAt": 1796687318717
+    }
+  ]
+}

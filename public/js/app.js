@@ -402,22 +402,33 @@
     observeReveals($('homeView'));
   }
 
+  function applyState(data) {
+    state.home = data.home || {};
+    state.entries = Array.isArray(state.home.entries) ? state.home.entries : [];
+    state.logs = data.logs || [];
+    state.messages = data.messages || [];
+    renderHome(state.home);
+    renderMenus(state.entries);
+    renderLogs(state.logs);
+    renderMessages(state.messages);
+    handleRoute();
+    observeReveals();
+  }
+
+  // 优先使用 Node 服务的动态 API；纯静态部署（如 Cloudflare Pages）时回退到静态数据
   function loadState() {
     requestJson('/api/state', 'GET', undefined, function (data) {
       if (data && data.ok) {
-        state.home = data.home || {};
-        state.entries = Array.isArray(state.home.entries) ? state.home.entries : [];
-        state.logs = data.logs || [];
-        state.messages = data.messages || [];
-        renderHome(state.home);
-        renderMenus(state.entries);
-        renderLogs(state.logs);
-        renderMessages(state.messages);
-        handleRoute();
-        observeReveals();
-      } else {
-        $('heroSubtitle').textContent = '内容加载失败，请刷新页面重试。';
+        applyState(data);
+        return;
       }
+      requestJson('/data/state.json', 'GET', undefined, function (staticData) {
+        if (staticData && staticData.ok) {
+          applyState(staticData);
+        } else {
+          $('heroSubtitle').textContent = '内容加载失败，请刷新页面重试。';
+        }
+      });
     });
   }
 
@@ -438,7 +449,10 @@
         status.style.color = '#1a7f37';
         $('messageForm').reset();
       } else {
-        status.textContent = '发送失败：' + ((data && data.error) || '网络错误');
+        var err = (data && data.error) || '';
+        status.textContent = err
+          ? '发送失败：' + err
+          : '当前为纯静态展示版，留言需部署 Node 后端后使用。';
         status.style.color = '#c5272d';
       }
     });

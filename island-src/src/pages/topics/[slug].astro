@@ -20,7 +20,7 @@ const others = TOPICS.filter((t) => t.slug !== topic.slug);
 const ld = [
   {
     '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${topic.name} · 刀刀的小岛`, description: topic.desc,
-    url: `https://a0d52e0a7f2c9ed42.app.workbuddy.host/topics/${topic.slug}/`, inLanguage: 'zh-CN', numberOfItems: list.length,
+    url: `/topics/${topic.slug}/`, inLanguage: 'zh-CN', numberOfItems: list.length,
   },
   breadcrumbLd([['小岛', '/'], ['专题', '/topics/'], [topic.name, `/topics/${topic.slug}/`]]),
 ];
