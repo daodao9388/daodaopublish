@@ -59,11 +59,20 @@
   }
 
   function logout() {
+    const oldToken = token;
     token = '';
     localStorage.removeItem(TOKEN_KEY);
     $('adminView').style.display = 'none';
     $('loginView').style.display = 'block';
     $('loginPassword').value = '';
+    // 同时通知服务端销毁该会话，避免旧 token 仍然有效
+    if (oldToken) {
+      fetch('/api/logout', {
+        method: 'POST',
+        headers: { 'x-auth-token': oldToken },
+        keepalive: true
+      }).catch(() => {});
+    }
   }
 
   function enterAdmin() {
@@ -807,15 +816,8 @@
     if (event.target === $('modalMask')) closeModal();
   });
 
-  (async function init() {
-    if (token) {
-      try {
-        const data = await api('/api/verify');
-        if (data.ok && data.authed) enterAdmin();
-        else logout();
-      } catch (e) {
-        logout();
-      }
-    }
+  // 每次打开管理页都清除本地登录态，必须重新输入密码
+  (function init() {
+    logout();
   })();
 })();

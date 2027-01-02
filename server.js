@@ -258,7 +258,7 @@ function persist() {
 }
 
 const sessions = new Map();
-const SESSION_TTL = 7 * 24 * 60 * 60 * 1000;
+const SESSION_TTL = 24 * 60 * 60 * 1000;
 
 function tokenFrom(req) {
   const header = req.headers['x-auth-token'];
@@ -928,6 +928,8 @@ async function handleApi(req, res, url) {
         db.adminPassword = hashPassword(db.adminPassword);
         persist();
       }
+      // 每次成功登录都使旧会话失效，保证同一时刻只有一个有效登录态
+      sessions.clear();
       return json(res, 200, { ok: true, token: createToken() });
     }
     recordLoginFail(ip);
@@ -936,6 +938,13 @@ async function handleApi(req, res, url) {
 
   if (p === '/api/verify' && m === 'GET') {
     return json(res, 200, { ok: true, authed: isAuthed(req) });
+  }
+
+  // 退出登录：销毁服务端会话
+  if (p === '/api/logout' && m === 'POST') {
+    const currentToken = tokenFrom(req);
+    if (currentToken) sessions.delete(currentToken);
+    return json(res, 200, { ok: true });
   }
 
   // 每日访问统计（仅管理员）
